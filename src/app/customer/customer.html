@@ -1,0 +1,97 @@
+<h5>Customers Management</h5>
+<hr>
+<div class="col-4">
+
+    <form [formGroup]="custFormGroup" (ngSubmit)="addCustomer(custFormGroup)">
+        <div class="mb-3">
+            <label for="custId" class="form-label">Customer Id</label>
+            <input type="number" class="form-control" id="custId" formControlName="custId">
+            @if(f['custId']?.invalid && f['custId']?.touched || f['custId']?.invalid && submitted()) {
+            <small class="text-danger">Customer Id is required</small>
+            }
+        </div>
+
+        <div class="mb-3">
+            <label for="custName" class="form-label">Customer Name</label>
+            <input type="text" class="form-control" id="custName" formControlName="custName">
+            @if(f['custName']?.invalid && f['custName']?.touched || f['custName']?.invalid && submitted()) {
+            <small class="text-danger">Customer Name is required</small>
+            }
+        </div>
+
+        <div class="mb-3">
+            <label for="custAmount" class="form-label">Customer Amount</label>
+            <input type="number" class="form-control" id="custAmount" formControlName="custAmount">
+            @if(f['custAmount']?.invalid && f['custAmount']?.touched || f['custAmount']?.invalid && submitted()) {
+            <small class="text-danger">Customer Amount is required</small>
+            }
+        </div>
+
+        <div formGroupName="custAddress">
+            <div class="mb-3">
+                <label for="doorNumber" class="form-label">Door Number</label>
+                <input type="text" class="form-control" id="doorNumber" formControlName="doorNumber">
+                @if(f['custAddress']?.get('doorNumber')?.invalid && f['custAddress']?.get('doorNumber')?.touched ||
+                f['custAddress']?.get('doorNumber')?.invalid && submitted()) {
+                <small class="text-danger">Door Number is required</small>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="areaName" class="form-label">Area Name</label>
+                <input type="text" class="form-control" id="areaName" formControlName="areaName">
+                @if(f['custAddress']?.get('areaName')?.invalid && f['custAddress']?.get('areaName')?.touched ||
+                f['custAddress']?.get('areaName')?.invalid && submitted()) {
+                <small class="text-danger">Area Name is required</small>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="cityName" class="form-label">City Name</label>
+                <input type="text" class="form-control" id="cityName" formControlName="cityName">
+                @if(f['custAddress']?.get('cityName')?.invalid && f['custAddress']?.get('cityName')?.touched ||
+                f['custAddress']?.get('cityName')?.invalid && submitted()) {
+                <small class="text-danger">City Name is required</small>
+                }
+            </div>
+        </div>
+
+        <input type="submit" class="btn btn-primary" [value]="isEdit() ? 'Update Customer' : 'Add Customer'">
+    </form>
+
+</div>
+
+<hr>
+<table class="table">
+
+    <thead>
+        <tr>
+            <th scope="col">Customer Id</th>
+            <th scope="col">Customer Name</th>
+            <th scope="col">Customer Amount</th>
+            <th scope="col">Customer Address</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (cust of customers(); track cust) {
+        <tr>
+            <td>{{ cust.custId }}</td>
+            <td>{{ cust.custName }}</td>
+            <td>{{ cust.custAmount }}</td>
+            <td>{{ cust.custAddress.doorNumber }}, {{ cust.custAddress.areaName }}, {{ cust.custAddress.cityName }}</td>
+            <td>
+                <a href="javascript:void(0)" (click)="editCustomer(cust)">Edit</a>
+                    <!-- <a href="javascript:void(0)" routerLink="/customer-details" [queryParams]="{id: emp.empId}">View</a> -->
+
+                    <!-- <a [routerLink]="['/customer-details', customer.custId]">View</a> -->
+
+                    <!-- <a [routerLink]="['/customer-details', customer.custId]" [queryParams]="{name: customer.custName}">View</a> -->
+         
+            </td>
+        </tr>
+        }
+</table>
+<br>
+<br>
+<br>

@@ -1,0 +1,68 @@
+<div class="container mt-5">
+  <form [formGroup]="studentForm" (ngSubmit)="saveStudent()">
+    <div class="mb-3">
+      <input type="text" formControlName="name" class="form-control" placeholder="Enter name">
+      @if (studentForm.get('name')?.invalid && studentForm.get('name')?.touched) {
+        <div class="text-danger">Name is required</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <input type="email" formControlName="email" class="form-control" placeholder="Enter email">
+      @if (studentForm.get('email')?.invalid && studentForm.get('email')?.touched) {
+        <div class="text-danger">Valid email is required</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <input type="text" formControlName="mobile" class="form-control" placeholder="Enter mobile number">
+      @if (studentForm.get('mobile')?.invalid && studentForm.get('mobile')?.touched) {
+        <div class="text-danger">Mobile must be 10 digits</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <input type="text" formControlName="section" class="form-control" placeholder="Enter section">
+      @if (studentForm.get('section')?.invalid && studentForm.get('section')?.touched) {
+        <div class="text-danger">Section is required</div>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-success w-100" [disabled]="studentForm.invalid">
+      @if (editingIndex !== null) { Update Student } @else { Add Student }
+    </button>
+  </form>
+
+  <hr>
+
+  <h3 class="mt-4">Student List</h3>
+  @if (students.length > 0) {
+    <table class="table table-bordered mt-2">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Section</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of students; let i = $index; track i) {
+          <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.mobile }}</td>
+            <td>{{ student.section }}</td>
+            <td>
+              <button class="btn btn-warning btn-sm" (click)="editStudent(i)">Edit</button>
+              <button class="btn btn-danger btn-sm" (click)="deleteStudent(i)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="text-muted">No students added yet.</p>
+  }
+</div>

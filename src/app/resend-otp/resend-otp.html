@@ -1,0 +1,27 @@
+<div>
+    
+  <h2>Resend OTP</h2>
+
+  <form [formGroup]="resendForm" (ngSubmit)="resendOtp()">
+
+    <!-- Mobile Number -->
+    <input type="text" formControlName="mobileNumber",placeholder="Enter mobile number"/>
+    @if(resendForm.get('mobileNumber')?.touched && resendForm.get('mobileNumber')?.invalid){
+        <div>
+            @if (resendForm.get('mobileNumber')?.errors?.['required']){
+                <small>Mobile number is required</small>
+            }
+            <br>
+            @if(resendForm.get('mobileNumber')?.errors?.['pattern']){
+                <small>
+                    Enter valid 10 digit mobile number
+                </small>
+            }
+        </div>
+    }
+    <br><br>
+    <button type="submit">
+        Resend OTP
+    </button>
+  </form>
+</div>

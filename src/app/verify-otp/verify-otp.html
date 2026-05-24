@@ -1,0 +1,56 @@
+<div>
+
+  <h2>Verify OTP</h2>
+
+  <form [formGroup]="otpForm" (ngSubmit)="verifyOtp()">
+
+    <!-- Mobile Number -->
+    <input
+      type="text"
+      formControlName="mobileNumber"
+      placeholder="Enter mobile number"
+    />
+
+    <div *ngIf="otpForm.get('mobileNumber')?.touched && otpForm.get('mobileNumber')?.invalid">
+
+      <small *ngIf="otpForm.get('mobileNumber')?.errors?.['required']">
+        Mobile number is required
+      </small>
+
+      <small *ngIf="otpForm.get('mobileNumber')?.errors?.['pattern']">
+        Enter valid 10 digit number
+      </small>
+
+    </div>
+
+
+    <br><br>
+
+
+    <!-- OTP -->
+    <input
+      type="text"
+      formControlName="otp"
+      placeholder="Enter OTP"
+    />
+
+    <div *ngIf="otpForm.get('otp')?.touched && otpForm.get('otp')?.invalid">
+
+      <small *ngIf="otpForm.get('otp')?.errors?.['required']">
+        OTP is required
+      </small>
+
+      <small *ngIf="otpForm.get('otp')?.errors?.['minlength']">
+        Minimum 4 digits required
+      </small>
+
+    </div>
+
+
+    <br><br>
+
+    <button type="submit">Verify OTP</button>
+
+  </form>
+
+</div>

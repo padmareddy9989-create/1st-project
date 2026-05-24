@@ -1,0 +1,80 @@
+<div class="mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h3 class="text-center mb-4">Registration</h3>
+
+        <form [formGroup]="registrationForm">
+          <div class="row mb-3">
+            <label class="col-sm-3 col-form-label">Full Name</label>
+            <div class="col-sm-6">
+              <input type="text" formControlName="fullName" class="form-control" placeholder="Enter name">
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-sm-3 col-form-label">User Name</label>
+            <div class="col-sm-6">
+              <input type="text" formControlName="userName" class="form-control" placeholder="Enter username">
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-sm-3 col-form-label">Country Code</label>
+            <div class="col-sm-6">
+              <input type="text" formControlName="countryCode" class="form-control" placeholder="Enter country code">
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-sm-3 col-form-label">Mobile Number</label>
+            <div class="col-sm-6">
+              <input type="text" formControlName="mobileNumber" class="form-control" placeholder="Enter mobile number">
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-sm-3 col-form-label">Email</label>
+            <div class="col-sm-6">
+              <input type="text" formControlName="email" class="form-control" placeholder="Enter email">
+            </div>
+          </div>
+
+          <div style="text-align: center;">
+            <button type="button" (click)="register()" class="btn btn-primary w-50">Submit</button>
+          </div>
+        </form>
+
+        <h3 class="mt-4">Registered Users</h3>
+        <table class="table table-bordered mt-2" *ngIf="users.length > 0; else noUsers">
+          <thead>
+            <tr>
+              <th>Full Name</th>
+              <th>User Name</th>
+              <th>Country Code</th>
+              <th>Mobile Number</th>
+              <th>Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users; let i = index">
+              <td>{{ user.fullName }}</td>
+              <td>{{ user.userName }}</td>
+              <td>{{ user.countryCode }}</td>
+              <td>{{ user.mobileNumber }}</td>
+              <td>{{ user.email }}</td>
+              <td>
+                <button class="btn btn-warning btn-sm" (click)="editUser(i)">Edit</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteUser(i)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <ng-template #noUsers>
+          <p class="text-muted">No users registered yet.</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>

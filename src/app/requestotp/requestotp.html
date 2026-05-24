@@ -1,0 +1,28 @@
+
+<div>
+    
+  <h2>Request OTP</h2>
+
+  <form [formGroup]="otpForm" (ngSubmit)="requestotp()">
+
+    <!-- Mobile Number -->
+    <input type="text" formControlName="mobileNumber",placeholder="Enter mobile number"/>
+    @if(otpForm.get('mobileNumber')?.touched && otpForm.get('mobileNumber')?.invalid){
+        <div>
+            @if (otpForm.get('mobileNumber')?.errors?.['required']){
+                <small>Mobile number is required</small>
+            }
+            <br>
+            @if(otpForm.get('mobileNumber')?.errors?.['pattern']){
+                <small>
+                    Enter valid 10 digit mobile number
+                </small>
+            }
+        </div>
+    }
+    <br><br>
+    <button type="submit" >
+        Request OTP
+    </button>
+  </form>
+</div>
